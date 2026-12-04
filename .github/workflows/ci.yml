@@ -15,6 +15,14 @@ on:
         options:
           - all
           - smoke
+      environment:
+        description: "Which environment to test"
+        required: true
+        default: "test"
+        type: choice
+        options:
+          - test
+          - live
 
 jobs:
   test:
@@ -37,7 +45,9 @@ jobs:
       - name: Run tests
         env:
           SUITE: ${{ github.event.inputs.suite || 'all' }}
+          TARGET_ENV: ${{ github.event.inputs.environment || 'test' }}
         run: |
+          echo "Running tests for environment: $TARGET_ENV"
           if [ "$SUITE" = "smoke" ]; then
             MARK="-m smoke"
           else
