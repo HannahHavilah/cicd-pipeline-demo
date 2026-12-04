@@ -68,3 +68,12 @@ jobs:
         with:
           name: failure-screenshots
           path: failure-screenshots
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy (placeholder)
+        run: echo "Deploy step goes here. It runs only when all tests pass."
