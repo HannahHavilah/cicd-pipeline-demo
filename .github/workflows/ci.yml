@@ -26,3 +26,10 @@ jobs:
 
       - name: Run tests
         run: pytest --html=report.html --self-contained-html
+
+      - name: Save HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: html-report
+          path: report.html
