@@ -25,7 +25,7 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Run tests
-         run: pytest --html=report.html --self-contained-html --screenshot only-on-failure --output failure-screenshots
+        run: "pytest --html=report.html --self-contained-html --screenshot only-on-failure --output failure-screenshots"
 
       - name: Save HTML report
         if: always()
@@ -33,3 +33,10 @@ jobs:
         with:
           name: html-report
           path: report.html
+
+      - name: Save failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: failure-screenshots
