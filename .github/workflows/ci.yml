@@ -5,6 +5,16 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Which tests to run"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - smoke
 
 jobs:
   test:
@@ -25,7 +35,15 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Run tests
-        run: "pytest -n auto --html=report.html --self-contained-html --screenshot only-on-failure --output failure-screenshots"
+        env:
+          SUITE: ${{ github.event.inputs.suite || 'all' }}
+        run: |
+          if [ "$SUITE" = "smoke" ]; then
+            MARK="-m smoke"
+          else
+            MARK=""
+          fi
+          pytest $MARK -n auto --html=report.html --self-contained-html --screenshot only-on-failure --output failure-screenshots
 
       - name: Save HTML report
         if: always()
