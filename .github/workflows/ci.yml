@@ -25,7 +25,7 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Run tests
-        run: pytest --html=report.html --self-contained-html
+         run: pytest --html=report.html --self-contained-html --screenshot only-on-failure --output failure-screenshots
 
       - name: Save HTML report
         if: always()
